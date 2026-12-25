@@ -1,0 +1,41 @@
+name: RenderApp
+options:
+  bundleIdPrefix: com.brokesh
+  deploymentTarget:
+    macOS: "15.0"
+  createIntermediateGroups: true
+
+packages:
+  StudioContract:
+    path: ../../packages/StudioContract
+  StudioUI:
+    path: ../../packages/StudioUI
+
+targets:
+  Render:
+    type: application
+    platform: macOS
+    sources:
+      - path: Sources
+      - path: Assets.xcassets
+    settings:
+      base:
+        PRODUCT_NAME: Render
+        PRODUCT_BUNDLE_IDENTIFIER: com.brokesh.RenderApp
+        INFOPLIST_FILE: Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        SWIFT_VERSION: "6.0"
+        ARCHS: arm64
+        MACOSX_DEPLOYMENT_TARGET: "15.0"
+        CODE_SIGN_STYLE: Manual
+        CODE_SIGN_IDENTITY: "-"
+        CODE_SIGNING_REQUIRED: NO
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        ENABLE_HARDENED_RUNTIME: NO
+    dependencies:
+      - package: StudioContract
+        product: StudioContract
+      - package: StudioUI
+        product: StudioUI

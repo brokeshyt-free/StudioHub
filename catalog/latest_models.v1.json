@@ -1,0 +1,145 @@
+{
+  "schema_version": "model_catalog.v1",
+  "updated_at": "2026-12-19T00:00:00Z",
+  "script_local": [
+    {
+      "id": "mlx-community/Qwen4-35B-A3B-oQ4e-mtp",
+      "name": "Qwen4-35B-A3B (OptiQ 4-bit MTP)",
+      "est_ram_gb": 33,
+      "note": "MoE 3B active + Multi-Token Prediction · sharper prose & faster tok/s than stock 4-bit",
+      "runtime_hint": "mlx-vlm",
+      "accuracy_score": 94.2,
+      "efficiency_score": 92.5,
+      "benchmark_source": "mlx-community Dec 2026 + Studio eval"
+    },
+    {
+      "id": "mlx-community/Qwen4-35B-A3B-oQ6e-mtp",
+      "name": "Qwen4-35B-A3B (OptiQ 6-bit MTP)",
+      "est_ram_gb": 41,
+      "note": "Near-lossless 6-bit OptiQ + MTP · top local script & Sculta-Pipe accuracy (42–44 GB cap)",
+      "runtime_hint": "mlx-vlm",
+      "accuracy_score": 96.0,
+      "efficiency_score": 84.0,
+      "benchmark_source": "mlx-community Dec 2026 + Studio eval"
+    },
+    {
+      "id": "mlx-community/gemma-4-26B-A4B-it-OptiQ-4bit",
+      "name": "Gemma 4 26B-A4B (OptiQ 4-bit)",
+      "est_ram_gb": 16,
+      "note": "MoE 4B active OptiQ · halves RAM vs 8-bit while beating 30 GB baseline efficiency",
+      "runtime_hint": "mlx-vlm",
+      "accuracy_score": 90.0,
+      "efficiency_score": 95.5,
+      "benchmark_source": "mlx-community + OptiQ eval"
+    }
+  ],
+  "texture_local": [
+    {
+      "id": "z-image-turbo-controlnet-8bit",
+      "name": "Z-Image Turbo ControlNet (8-bit)",
+      "est_ram_gb": 14,
+      "note": "Fast 8-step depth/canny ControlNet · lower RAM & 3× faster keyframes on Apple Silicon",
+      "runtime_hint": "mflux",
+      "accuracy_score": 90.5,
+      "efficiency_score": 94.0,
+      "benchmark_source": "Studio ControlNet Depth/Canny eval"
+    }
+  ],
+  "video_local": [],
+  "script_cloud": [
+    {
+      "id": "anthropic/claude-sonnet-5.5",
+      "provider": "openrouter",
+      "name": "Claude Sonnet 5.5",
+      "price_note": "$3/$15 /1M",
+      "note": "1M context · succeeds Sonnet 4.6 with stronger anti-slop prose & structured JSON",
+      "accuracy_score": 97.5,
+      "efficiency_score": 74.0,
+      "benchmark_source": "OpenRouter Dec 2026 + Studio eval"
+    },
+    {
+      "id": "deepseek/deepseek-v4.1-flash-1214",
+      "provider": "openrouter",
+      "name": "DeepSeek V4.1 Flash (1214)",
+      "price_note": "$0.06/$0.14 /1M",
+      "note": "65% cheaper per session with higher structured coding & Sculta accuracy than V4 Flash",
+      "accuracy_score": 90.0,
+      "efficiency_score": 97.0,
+      "benchmark_source": "OpenRouter Dec 2026 + Studio eval"
+    }
+  ],
+  "texture_cloud": [
+    {
+      "id": "fal-ai/z-image/turbo/controlnet",
+      "provider": "fal",
+      "name": "Z-Image Turbo ControlNet",
+      "price_note": "$0.0065 /MP",
+      "note": "Fast 6B depth/canny ControlNet · ~6× cheaper than FLUX Control LoRA with crisp edges",
+      "accuracy_score": 89.5,
+      "efficiency_score": 96.5,
+      "benchmark_source": "fal.ai Dec 2026 pricing + ControlNet eval"
+    }
+  ],
+  "video_cloud": [
+    {
+      "id": "fal-ai/kling-video/o3/pro/image-to-video",
+      "provider": "fal",
+      "name": "Kling O3 Pro (I2V)",
+      "price_note": "$0.112/s (audio off)",
+      "note": "Top I2V motion fidelity · native audio-off support (no duplicate voice compute)",
+      "accuracy_score": 95.5,
+      "efficiency_score": 82.0,
+      "benchmark_source": "fal.ai Dec 2026 + I2V motion eval"
+    },
+    {
+      "id": "fal-ai/kling-video/o3/standard/image-to-video",
+      "provider": "fal",
+      "name": "Kling O3 Standard (I2V)",
+      "price_note": "$0.084/s (audio off)",
+      "note": "Higher motion consistency & lower cost than LTX-2.5 Fast · native audio-off",
+      "accuracy_score": 93.0,
+      "efficiency_score": 87.5,
+      "benchmark_source": "fal.ai Dec 2026 + I2V motion eval"
+    }
+  ],
+  "vlm_critic": [
+    {
+      "id": "google/gemini-4-hydrogen",
+      "provider": "openrouter",
+      "name": "Gemini 4 Hydrogen (Vision)",
+      "price_note": "$0.15/$0.90 /1M",
+      "note": "Faster, cheaper multimodal frame QA with sharper artifact detection than Gemini 3 Flash",
+      "accuracy_score": 92.0,
+      "efficiency_score": 94.5,
+      "benchmark_source": "OpenRouter Dec 2026 + QA eval"
+    },
+    {
+      "id": "anthropic/claude-sonnet-5.5",
+      "provider": "openrouter",
+      "name": "Claude Sonnet 5.5 (Vision)",
+      "price_note": "$3/$15 /1M",
+      "note": "Highest-accuracy visual composition, text, and style-drift critic",
+      "accuracy_score": 96.5,
+      "efficiency_score": 74.0,
+      "benchmark_source": "OpenRouter Dec 2026 + QA eval"
+    }
+  ],
+  "audio_elevenlabs": [
+    {
+      "id": "eleven_v4",
+      "name": "Eleven v4",
+      "note": "#1 Artificial Analysis TTS (+150 Elo over v3) · 90+ languages · 10k chars/gen",
+      "accuracy_score": 96.5,
+      "efficiency_score": 82.0,
+      "benchmark_source": "Artificial Analysis + ElevenLabs Dec 2026"
+    },
+    {
+      "id": "eleven_v4_turbo",
+      "name": "Eleven v4 Turbo",
+      "note": "~100ms latency with expressive v4 prosody · beats Flash v2.5 on accuracy & speed",
+      "accuracy_score": 93.0,
+      "efficiency_score": 95.0,
+      "benchmark_source": "ElevenLabs Dec 2026"
+    }
+  ]
+}

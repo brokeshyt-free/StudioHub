@@ -1,0 +1,106 @@
+{
+  "schema_version": "1.0",
+  "project_id": "runaway_ramp_demo",
+  "title": "How Runaway Truck Ramps Work",
+  "style_preset": "gritty_documentary_35mm",
+  "fps": 24,
+  "resolution": { "width": 704, "height": 512 },
+  "created_at": "2026-12-15T18:00:00Z",
+  "shots": [
+    {
+      "shot_id": "sc01_sh01",
+      "beat_id": "b01",
+      "narration": "Twelve degrees of loose pea gravel turns eighty thousand pounds of momentum into heat.",
+      "duration_sec": 4.0,
+      "frame_count": 97,
+      "motion_mode": "keyframe_i2v",
+      "blockout": {
+        "unit": "m",
+        "sculta_code": "ramp = box(6.0, 24.0, 0.8) | rot(12, 0, 0) | align_z0(0)\nwall_l = box(0.5, 24.0, 1.4) | move(-3.25, 0, 0.3) | rot(12, 0, 0) | align_z0(0)\nwall_r = box(0.5, 24.0, 1.4) | move(3.25, 0, 0.3) | rot(12, 0, 0) | align_z0(0)\ntrailer = box(2.5, 10.0, 3.2) | move(0, -2.0, 2.0) | rot(12, 0, 0)\ncab = box(2.4, 2.6, 2.8) | move(0, 4.4, 3.2) | rot(12, 0, 0)",
+        "camera": {
+          "lens_mm": 35,
+          "eye_m": [11.0, -10.0, 3.2],
+          "target_m": [0.0, 1.5, 2.6],
+          "up": [0, 0, 1],
+          "roll_deg": 0.0,
+          "framing": "low_three_quarter"
+        },
+        "key_light": { "azimuth_deg": 135, "elevation_deg": 32 },
+        "render_passes": ["depth", "lineart", "normal", "mask"]
+      },
+      "controlnet": {
+        "style_preset": "gritty_documentary_35mm",
+        "surface_prompt": "weathered red semi truck cab, brushed aluminum trailer, deep loose grey pea gravel bed, concrete jersey barriers with scuff marks, overcast mountain daylight, subtle haze",
+        "negative_prompt": "cartoon, glossy plastic, blurry, watermark, text, deformed geometry",
+        "per_object_materials": {
+          "cab": "chipped red enamel paint, road grime, chrome grille",
+          "trailer": "scratched brushed aluminum with dust along lower edge",
+          "ramp": "loose rounded grey-brown pea gravel"
+        },
+        "weights": { "depth": 0.9, "lineart": 0.75, "denoise": 0.8 },
+        "seed": 41892
+      },
+      "motion_prompt": "heavy truck moves steadily uphill into the gravel bed as plumes of fine grey dust lift from the rear tires; camera remains locked"
+    },
+    {
+      "shot_id": "sc01_sh02",
+      "beat_id": "b02",
+      "narration": "Each wheel sinks straight down until the gravel wedge locks it in place.",
+      "duration_sec": 3.0,
+      "frame_count": 73,
+      "motion_mode": "depth_video",
+      "blockout": {
+        "unit": "m",
+        "sculta_code": "bed = box(4.0, 8.0, 0.9) | align_z0(0)\nwheel = cyl(0.52, 0.35, segs=32, axis=x) | move(0, 0, 1.45)",
+        "camera": {
+          "lens_mm": 50,
+          "eye_m": [3.2, -2.5, 1.6],
+          "target_m": [0.0, 0.0, 1.1],
+          "up": [0, 0, 1],
+          "end_eye_m": [2.8, 1.2, 1.5],
+          "end_target_m": [0.0, 0.0, 1.0],
+          "framing": "close_up"
+        },
+        "key_light": { "azimuth_deg": 120, "elevation_deg": 28 },
+        "render_passes": ["depth", "lineart", "mask"]
+      },
+      "controlnet": {
+        "surface_prompt": "heavy worn black rubber truck tire with steel rim, coarse rounded grey gravel, crisp daylight, fine dust particles",
+        "negative_prompt": "cartoon, smooth sand, glowing edges, watermark",
+        "weights": { "depth": 0.95, "lineart": 0.8, "denoise": 0.78 },
+        "seed": 41893,
+        "reference_shot": "sc01_sh01"
+      },
+      "motion_prompt": "tire rolls slowly forward while pushing a ridge of loose gravel ahead of the tread; smooth slow lateral camera track"
+    },
+    {
+      "shot_id": "sc01_sh03",
+      "beat_id": "b03",
+      "narration": "Side barriers keep a drifting rig inside the arrestor lane.",
+      "duration_sec": 2.0,
+      "frame_count": 49,
+      "motion_mode": "still_parallax",
+      "blockout": {
+        "unit": "m",
+        "sculta_code": "lane = box(6.0, 14.0, 0.3) | align_z0(0)\nbarrier_l = box(0.6, 14.0, 1.2) | move(-3.3, 0, 0) | align_z0(0)\nbarrier_r = box(0.6, 14.0, 1.2) | move(3.3, 0, 0) | align_z0(0)",
+        "camera": {
+          "lens_mm": 35,
+          "eye_m": [0.0, -10.5, 6.5],
+          "target_m": [0.0, 2.0, 0.5],
+          "up": [0, 0, 1],
+          "framing": "high_wide"
+        },
+        "key_light": { "azimuth_deg": 150, "elevation_deg": 40 },
+        "render_passes": ["depth", "lineart"]
+      },
+      "controlnet": {
+        "surface_prompt": "clean concrete safety barriers flanking an empty raked pea gravel arrestor lane, dry pine hillside in soft overcast light",
+        "negative_prompt": "cartoon, people, text, watermark",
+        "weights": { "depth": 0.9, "lineart": 0.75, "denoise": 0.8 },
+        "seed": 41894,
+        "reference_shot": "sc01_sh01"
+      },
+      "motion_prompt": "subtle slow push-in parallax across the static lane"
+    }
+  ]
+}

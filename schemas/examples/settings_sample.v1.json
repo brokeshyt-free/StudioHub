@@ -1,0 +1,42 @@
+{
+  "schema_version": "settings.v1",
+  "appearance": "system",
+  "glass_tint": "balanced",
+  "pause_art_during_ai": true,
+  "ram_cap_gb": 40,
+  "stages": {
+    "script": {
+      "mode": "local",
+      "local_model": "mlx-community/Qwen4-35B-A3B-4bit",
+      "cloud_provider": "openrouter",
+      "cloud_model": "qwen/qwen3.5-plus",
+      "server_url": "http://localhost:11434/v1",
+      "server_model": "qwen4:35b"
+    },
+    "texture": {
+      "mode": "local",
+      "local_model": "flux1-depth-canny-8bit",
+      "cloud_provider": "fal",
+      "cloud_model": "fal-ai/flux-control-lora-depth"
+    },
+    "video": {
+      "mode": "local",
+      "local_model": "ltx2.5",
+      "cloud_provider": "fal",
+      "cloud_model": "fal-ai/ltx-2.3/image-to-video/fast"
+    }
+  },
+  "runtime": {
+    "dry": true,
+    "antislop": true,
+    "prompt_cache": true,
+    "kv8": true,
+    "xgrammar": true,
+    "qlip": true,
+    "nag": true,
+    "block_streamer": false,
+    "single_expert_lora": false,
+    "evict_text_encoder": true,
+    "upscale_2x": true
+  }
+}

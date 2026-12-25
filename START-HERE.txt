@@ -1,0 +1,23 @@
+BROKESH   /   Studio Hub + Shakespeare + Render
+
+Apple silicon • macOS 15 or later
+Keep all three apps in this folder. Move the complete Brokesh folder to
+Applications or your own Applications folder before opening StudioHub.
+
+1. In StudioHub, open Apps and choose Install Runtime. Stay online and
+   wait for the status checks to finish. Downloads use your own Mac.
+2. Under Models, choose a writing model that fits your available memory.
+   Start with a small one. Allow extra space for downloads and previews.
+   If the available memory is below the app's 16 GB minimum cap, avoid
+   heavy local models. Paid cloud tools require your own keys.
+3. Try a short prompt in Create. For example, “An office worker opens
+   a laptop and finds his AI double already attending the meeting.”
+   Start with zoom motion. Local AI video is experimental.
+4. Use Shakespeare for the script and storyboard, and Render for export.
+   Look under Movies/StudioPipeline in your home folder for projects.
+
+This preview uses local ad-hoc signatures. It is not Apple notarized.
+macOS may block it. Verify the source and checksum before using it.
+The apps share StudioPipeline files with earlier installations. Back up
+existing projects and settings before switching. Keys use Brokesh's own
+Keychain entries. No API keys or model weights ship with this package.

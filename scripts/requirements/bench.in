@@ -1,0 +1,21 @@
+# Libraries the writer and the model downloader run on (venvs/bench).
+#
+# These versions are the set that completed the first full run on a MacBook M5 Pro
+# (run report of build a21ed23, 2026-12-23). Change one only on purpose, then run
+# ./relock.sh and test a real run before shipping it.
+huggingface-hub[hf_xet]==2.8.0
+mlx==0.33.0
+mlx-lm==0.32.2
+mlx-vlm==0.8.6
+numpy==2.5.5
+sentencepiece==0.2.3
+tiktoken==0.14.0
+tokenizers==0.23.3
+torch==2.16.0
+transformers==5.27.1
+xgrammar==0.2.9
+# Not listed in the run report; needed by the helpers. Resolved when the lock is built.
+jsonschema
+protobuf
+regex
+jinja2>=3.1.6

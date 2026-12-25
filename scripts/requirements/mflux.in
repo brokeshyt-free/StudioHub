@@ -1,0 +1,6 @@
+# Libraries the picture step runs on (venvs/mflux).
+#
+# mflux 0.25.0 painted all six pictures of the first full run on a MacBook M5 Pro
+# (run report of build a21ed23, 2026-12-23). The run report names only mflux itself, so
+# everything mflux pulls in is resolved when the lock is built.
+mflux==0.25.0

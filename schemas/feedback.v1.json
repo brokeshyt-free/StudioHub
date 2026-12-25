@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/brokeshyt-free/StudioHub/schemas/feedback.v1.json",
+  "title": "Render Feedback v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "project_id", "shot_id", "reason", "details", "created_at"],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "project_id": { "type": "string", "minLength": 1 },
+    "shot_id": { "type": "string", "minLength": 1 },
+    "reason": {
+      "type": "string",
+      "enum": [
+        "intersecting", "disjoint", "strict_manifold", "out_of_frame", "low_quality", "user_edit",
+        "black_frame", "frozen_motion", "duration_mismatch", "resolution_mismatch",
+        "wrong_style", "visual_artifact", "bad_motion", "render_error"
+      ]
+    },
+    "details": { "type": "string", "minLength": 1 },
+    "suggested_fix": { "type": "string" },
+    "preview_path": { "type": "string" },
+    "created_at": { "type": "string", "format": "date-time" }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/brokeshyt-free/StudioHub/schemas/style.v1.json",
+  "title": "Studio Suite Style Pack v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "id", "name", "category", "surface_template", "preferred_pass"],
+  "properties": {
+    "schema_version": { "const": "style.v1" },
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]*$" },
+    "name": { "type": "string", "minLength": 1 },
+    "category": {
+      "type": "string",
+      "enum": [
+        "stickman_minimal",
+        "anime_comic",
+        "three_d_technical",
+        "cinema_realism",
+        "fine_art_print",
+        "stylized_retro",
+        "custom"
+      ]
+    },
+    "tagline": { "type": "string" },
+    "writing_tone": { "type": "string" },
+    "director_rules": { "type": "string" },
+    "surface_template": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Positive FLUX-friendly style template; use {prompt} where the shot's surface_prompt is injected."
+    },
+    "negative_prompt": {
+      "type": "string",
+      "description": "Applied to Stage C video models (LTX --nag / Wan 2.2) and optional ControlNet backends."
+    },
+    "preferred_pass": { "type": "string", "enum": ["depth", "lineart"] },
+    "depth_weight": { "type": "number", "minimum": 0, "maximum": 2 },
+    "lineart_weight": { "type": "number", "minimum": 0, "maximum": 2 },
+    "denoise": { "type": "number", "minimum": 0, "maximum": 1 },
+    "motion_suffix": { "type": "string" },
+    "default_fps": { "type": "integer", "enum": [16, 24, 30] },
+    "texture_lora": { "type": ["string", "null"] },
+    "texture_lora_scale": { "type": "number", "minimum": 0, "maximum": 2 }
+  }
+}

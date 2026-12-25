@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/brokeshyt-free/StudioHub/schemas/settings.v1.json",
+  "title": "Studio Suite Settings v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "appearance", "glass_tint", "pause_art_during_ai", "ram_cap_gb", "stages", "runtime"],
+  "properties": {
+    "schema_version": { "const": "settings.v1" },
+    "settings_revision": { "type": "integer", "minimum": 0 },
+    "appearance": { "type": "string", "enum": ["system", "light", "dark"] },
+    "glass_tint": { "type": "string", "enum": ["balanced", "clear", "smoke"] },
+    "pause_art_during_ai": { "type": "boolean" },
+    "auto_refresh_models": { "type": "boolean" },
+    "auto_select_best_models": { "type": "boolean" },
+    "model_balance_preference": { "type": "string", "enum": ["auto", "balanced", "accuracy", "efficiency"] },
+    "ram_cap_gb": { "type": "integer", "minimum": 16, "maximum": 44 },
+    "favorite_styles": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "auto_review": { "type": "boolean" },
+        "max_rounds": { "type": "integer", "minimum": 1, "maximum": 10 },
+        "min_score": { "type": "integer", "minimum": 1, "maximum": 10 },
+        "vlm_review_enabled": { "type": "boolean" },
+        "vlm_provider": { "type": "string" },
+        "vlm_model": { "type": "string" }
+      }
+    },
+    "audio": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "provider": { "type": "string", "enum": ["off", "elevenlabs"] },
+        "video_model_audio": { "type": "boolean" },
+        "voice_id": { "type": "string", "minLength": 1 },
+        "model_id": { "type": "string", "minLength": 1 },
+        "output_format": { "type": "string", "minLength": 1 },
+        "stability": { "type": "number", "minimum": 0, "maximum": 1 },
+        "similarity_boost": { "type": "number", "minimum": 0, "maximum": 1 },
+        "style": { "type": "number", "minimum": 0, "maximum": 1 },
+        "speed": { "type": "number", "minimum": 0.7, "maximum": 1.2 },
+        "use_speaker_boost": { "type": "boolean" }
+      }
+    },
+    "stages": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["script", "texture", "video"],
+      "properties": {
+        "script": { "$ref": "#/$defs/stage" },
+        "texture": { "$ref": "#/$defs/stage" },
+        "video": { "$ref": "#/$defs/stage" }
+      }
+    },
+    "runtime": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dry", "antislop", "prompt_cache", "kv8", "xgrammar",
+        "qlip", "nag", "block_streamer", "single_expert_lora",
+        "evict_text_encoder", "upscale_2x"
+      ],
+      "properties": {
+        "dry": { "type": "boolean" },
+        "antislop": { "type": "boolean" },
+        "prompt_cache": { "type": "boolean" },
+        "kv8": { "type": "boolean" },
+        "xgrammar": { "type": "boolean" },
+        "qlip": { "type": "boolean" },
+        "nag": { "type": "boolean" },
+        "block_streamer": { "type": "boolean" },
+        "single_expert_lora": { "type": "boolean" },
+        "evict_text_encoder": { "type": "boolean" },
+        "upscale_2x": { "type": "boolean" }
+      }
+    }
+  },
+  "$defs": {
+    "stage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "local_model"],
+      "properties": {
+        "mode": { "type": "string", "enum": ["local", "cloud", "server"] },
+        "local_model": { "type": "string", "minLength": 1 },
+        "cloud_provider": { "type": "string" },
+        "cloud_model": { "type": "string" },
+        "server_url": { "type": "string" },
+        "server_model": { "type": "string" }
+      }
+    }
+  }
+}

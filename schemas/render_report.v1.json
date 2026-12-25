@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/brokeshyt-free/StudioHub/schemas/render_report.v1.json",
+  "title": "Render Report v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "project_id", "status", "completed_at", "shots"],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "project_id": { "type": "string", "minLength": 1 },
+    "status": { "type": "string", "enum": ["complete", "partial", "failed"] },
+    "completed_at": { "type": "string", "format": "date-time" },
+    "final_video_path": { "type": "string" },
+    "peak_ram_gb": { "type": "number", "minimum": 0 },
+    "total_wall_sec": { "type": "number", "minimum": 0 },
+    "shots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["shot_id", "status"],
+        "properties": {
+          "shot_id": { "type": "string", "minLength": 1 },
+          "status": { "type": "string", "enum": ["ok", "failed", "skipped"] },
+          "engine_used": { "type": "string" },
+          "peak_ram_gb": { "type": "number", "minimum": 0 },
+          "wall_sec": { "type": "number", "minimum": 0 },
+          "outputs": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "mesh": { "type": "string" },
+              "depth": { "type": "string" },
+              "lineart": { "type": "string" },
+              "normal": { "type": "string" },
+              "mask": { "type": "string" },
+              "keyframe": { "type": "string" },
+              "keyframe_last": { "type": "string" },
+              "depth_seq_dir": { "type": "string" },
+              "audio": { "type": "string" },
+              "clip": { "type": "string" }
+            }
+          },
+          "error": { "type": "string" }
+        }
+      }
+    }
+  }
+}

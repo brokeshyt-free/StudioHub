@@ -1,0 +1,19 @@
+{
+  "schema_version": "style.v1",
+  "id": "stickman_colored",
+  "name": "Stickman Colored",
+  "category": "stickman_minimal",
+  "tagline": "Vibrant flat-color 2D stickman explainer",
+  "writing_tone": "Punchy, playful, direct, clear cause-and-effect.",
+  "director_rules": "Use simple clean Sculta silhouettes and minimal clutter so ControlNet renders crisp 2D stick-figure shapes.",
+  "surface_template": "{prompt}, vibrant 2D colored stickman explainer illustration, crisp uniform smooth black ink outlines, bright flat solid colors, minimal simple cel-shaded accents, clean 2D animation frame",
+  "negative_prompt": "photorealistic, 3d render, grainy photo, muddy shadows, complex grime, watermark, text",
+  "preferred_pass": "lineart",
+  "depth_weight": 0.30,
+  "lineart_weight": 1.15,
+  "denoise": 0.84,
+  "motion_suffix": "snappy clean 2D cartoon animation motion, crisp steady black outlines, no flicker",
+  "default_fps": 24,
+  "texture_lora": null,
+  "texture_lora_scale": 0.8
+}

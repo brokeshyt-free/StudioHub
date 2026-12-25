@@ -1,0 +1,48 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Swift / Xcode
+.build/
+.build-dmg/
+.swiftpm/
+DerivedData/
+dist/
+*.xcodeproj/
+*.xcworkspace/xcuserdata/
+*.xccheckout
+*.moved-aside
+*.pbxuser
+*.mode1v3
+*.mode2v3
+*.perspectivev3
+*.xcuserstate
+*.app
+*.dmg
+*.pkg
+*.dSYM.zip
+*.dSYM
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local runtime & large assets
+models/
+renders/
+tmp/
+*.glb
+*.safetensors
+*.gguf
+*.mp4
+*.mov
+gpu.lease.json
+gpu.lease.json.flock
+!schemas/gpu.lease.json
+benchmarks/results.local.json
+training/data/
+training/adapters/
+training/eval_results.json

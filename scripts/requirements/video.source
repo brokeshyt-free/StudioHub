@@ -1,0 +1,18 @@
+# The local video step (venvs/video) runs LTX-2.3 through ltx-2-mlx, a pure MLX port of
+# Lightricks' LTX-2 (github.com/dgrauet/ltx-2-mlx, MIT licence). It is not on PyPI (the PyPI
+# package named "mlx-video" is a different project), so it is installed from the source
+# archive of one exact commit.
+#
+# relock.sh reads the values below and writes video.lock.txt: the program's own uv.lock at
+# that commit (the set its author installs and tests), plus the program itself.
+#
+# v0.19.0 is used because it fixes the "--low-ram" path of the fast two-pass mode the app
+# uses (its changelog: "load the distilled resident weights in the --low-ram stage-2 swap").
+RUNNER_REPO=dgrauet/ltx-2-mlx
+RUNNER_TAG=v0.19.0
+RUNNER_COMMIT=8c3558bb09266fe9d3cb5599119b1740c02eb985
+
+# The one change to the program's own lock. It pins mlx 0.32.2, which has no build for
+# macOS 27. mlx 0.32.5 is the same 0.32 series (the program asks for mlx >= 0.31), has a
+# macOS 27 build, and is the version the picture step already runs on (see mflux.lock.txt).
+MLX_VERSION=0.32.5

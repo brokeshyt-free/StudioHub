@@ -1,0 +1,150 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      runner:
+        description: "GitHub Actions macOS runner image (all build arm64 DMGs)"
+        type: choice
+        default: macos-15-intel
+        options:
+          - macos-15-intel
+          - macos-15
+          - macos-26
+
+jobs:
+  macos-build-and-test:
+    runs-on: ${{ inputs.runner || 'macos-15-intel' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Python jsonschema
+        run: python3 -m pip install --user --break-system-packages jsonschema
+
+      - name: Install prebuilt XcodeGen and static ffmpeg/ffprobe
+        run: |
+          set -euo pipefail
+          XCG_DIR="$HOME/.local/xcodegen"
+          rm -rf "$XCG_DIR"
+          mkdir -p "$XCG_DIR"
+          curl -fsSL "https://github.com/yonaskolb/XcodeGen/releases/download/2.49.1/xcodegen.zip" -o "$XCG_DIR/xcodegen.zip"
+          unzip -o -q "$XCG_DIR/xcodegen.zip" -d "$XCG_DIR"
+          XCG_BIN="$(find "$XCG_DIR" -type f -name xcodegen | head -n 1)"
+          test -n "$XCG_BIN"
+          chmod +x "$XCG_BIN"
+          xattr -d com.apple.quarantine "$XCG_BIN" >/dev/null 2>&1 || true
+          echo "$(dirname "$XCG_BIN")" >> "$GITHUB_PATH"
+          "$XCG_BIN" --version
+
+          bash scripts/install-runtime.sh --ffmpeg-only
+          FFMPEG_BIN_DIR="$HOME/Library/Application Support/StudioPipeline/bin"
+          echo "$FFMPEG_BIN_DIR" >> "$GITHUB_PATH"
+          export PATH="$FFMPEG_BIN_DIR:$PATH"
+          ffmpeg -version | head -n 1
+          ffprobe -version | head -n 1
+
+      - name: Install pinned Sculta CLI & verify GBNF export
+        run: |
+          bash scripts/install-sculta.sh
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          "$HOME/.local/bin/sculta" spec --gbnf > /tmp/sculta.gbnf
+          test -s /tmp/sculta.gbnf
+
+      - name: Validate JSON schemas, fixtures, and Sculta-Pipe snippets
+        run: python3 scripts/validate-schemas.py --require-jsonschema
+
+      - name: Test StudioContract (20-handoff & SIGKILL recovery)
+        working-directory: packages/StudioContract
+        run: swift test
+
+      - name: Test ShakespeareCore (SlopLinter, Validator, ScriptAgent)
+        working-directory: packages/ShakespeareCore
+        run: swift test
+
+      - name: Test StudioUI (4K Backdrops, 30 Style Thumbnails & Views)
+        working-directory: packages/StudioUI
+        run: swift test
+
+      - name: Test VideoWorkerCore (Audio QA, ElevenLabs, Fal, Metal, FFmpeg)
+        working-directory: workers/video-worker
+        run: swift test
+
+      - name: Run E2E mock pipeline (real sculta + ffmpeg + ElevenLabs mock + feedback loop + CLI QA)
+        run: bash scripts/e2e-mock.sh
+
+      - name: Build StudioHub, Shakespeare & Render DMGs (arm64)
+        run: bash scripts/build-dmg.sh
+
+      - name: Upload DMG artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: studio-pipeline-macos-arm64-dmgs
+          path: |
+            dist/StudioHub-arm64.dmg
+            dist/Shakespeare-arm64.dmg
+            dist/Render-arm64.dmg
+            dist/SHA256SUMS.txt
+
+  # The Intel macOS runner above cannot install the libraries the writer runs on (MLX, xgrammar).
+  # This Linux job installs the exact versions the app installs (scripts/requirements/*.lock.txt,
+  # with the CPU builds of torch and MLX) and then:
+  #   - checks that the JSON rule the app compiles refuses a run of blank characters,
+  #   - runs the app's writer helper with a small real model (text, forced JSON, prompt memory),
+  #   - checks the app's video command against the real video program (ltx-2-mlx).
+  writer-json-rule-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install the writer's exact library versions (bench.lock.txt, CPU builds)
+        run: |
+          python -m pip install --upgrade pip
+          # The lock is written for an Apple chip. Here it holds every library that gets
+          # installed to the version the lock names (torch and MLX come as their CPU builds).
+          python -m pip install --extra-index-url https://download.pytorch.org/whl/cpu \
+            -c scripts/requirements/bench.lock.txt \
+            torch xgrammar "mlx[cpu]" mlx-lm "huggingface-hub[hf_xet]" tiktoken sentencepiece protobuf jinja2 jsonschema
+          python scripts/lock_status.py --self-test
+          python scripts/lock_status.py scripts/requirements/bench.lock.txt --installed-only
+
+      - name: Blank-space limit on the real library + helper self-tests
+        env:
+          STUDIO_REQUIRE_XGRAMMAR_CHECK: "1"
+        run: |
+          python scripts/mlx_generate.py --self-test
+          python scripts/mflux_texture.py --self-test
+          python scripts/hf_download.py --self-test
+          python scripts/ltx_video.py --self-test
+
+      - name: Keep the small test model between runs
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: real-model-check-qwen3-0.6b-4bit-v1
+
+      - name: Writer helper with a small real model (text, forced JSON, prompt memory)
+        run: python scripts/real_model_check.py --lock scripts/requirements/bench.lock.txt
+
+      - name: Video program check (the exact ltx-2-mlx the app installs accepts the app's command)
+        run: |
+          python -m pip install uv
+          uv venv --python 3.12 "$RUNNER_TEMP/video-venv"
+          # video.lock.txt as the app installs it, plus the CPU build of MLX for this Linux machine.
+          uv pip install --python "$RUNNER_TEMP/video-venv/bin/python" -r scripts/requirements/video.lock.txt "mlx-cpu==0.32.5"
+          "$RUNNER_TEMP/video-venv/bin/python" scripts/lock_status.py scripts/requirements/video.lock.txt
+          STUDIO_REQUIRE_VIDEO_PROGRAM_CHECK=1 "$RUNNER_TEMP/video-venv/bin/python" scripts/ltx_video.py --self-test
+          # MLX (CPU build here) and the program's fast two-pass mode load without a model.
+          "$RUNNER_TEMP/video-venv/bin/python" scripts/ltx_video.py --import-check
+
+  # The trial on GitHub's Apple-chip machine (Install Runtime, helper self-tests, a small real
+  # model) lives in its own workflow, apple-chip-trial.yml, so that its result never changes
+  # the result of this build.

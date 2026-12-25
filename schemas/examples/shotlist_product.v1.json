@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "project_id": "gearbox_cutaway_demo",
+  "title": "Planetary Gear Reduction",
+  "style_preset": "industrial_studio_macro",
+  "fps": 24,
+  "resolution": { "width": 704, "height": 512 },
+  "created_at": "2026-12-15T18:05:00Z",
+  "shots": [
+    {
+      "shot_id": "sc01_sh01",
+      "beat_id": "b01",
+      "narration": "A single sun gear splits torque across three smaller planets.",
+      "duration_sec": 3.0,
+      "frame_count": 73,
+      "motion_mode": "keyframe_i2v",
+      "blockout": {
+        "unit": "m",
+        "sculta_code": "plate = cyl(0.18, 0.015, segs=48) | align_z0(0)\nsun = gear(z=16, m=0.005, h=0.025, bore=0.012) | on(plate)\nplanet = gear(z=12, m=0.005, h=0.025, bore=0.008) | move(0.072, 0, 0) | on(plate)",
+        "camera": {
+          "lens_mm": 85,
+          "eye_m": [0.35, -0.35, 0.28],
+          "target_m": [0.02, 0.0, 0.02],
+          "up": [0, 0, 1],
+          "framing": "macro_three_quarter"
+        },
+        "key_light": { "azimuth_deg": 45, "elevation_deg": 55 },
+        "render_passes": ["depth", "lineart", "normal", "mask"]
+      },
+      "controlnet": {
+        "surface_prompt": "precision CNC-machined brushed steel gears resting on a matte anodized aluminum baseplate, clean softbox studio reflections, light machine oil sheen",
+        "negative_prompt": "rust, cartoon, plastic, watermark, blurry teeth",
+        "weights": { "depth": 0.92, "lineart": 0.85, "denoise": 0.72 },
+        "seed": 9001
+      },
+      "motion_prompt": "center gear rotates smoothly clockwise while meshing with the outer gear; gentle slow studio orbit"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "project_id": "runaway_ramp_demo",
+  "round": 1,
+  "passed": false,
+  "average_score": 6.5,
+  "min_score_threshold": 7,
+  "vlm_used": false,
+  "vlm_model": null,
+  "shots": [
+    {
+      "shot_id": "sc01_sh01",
+      "passed": true,
+      "score": 9,
+      "source": "deterministic",
+      "reason": null,
+      "details": "Resolution 1408x1024, duration 4.0s, no black or frozen frames.",
+      "suggested_fix": null,
+      "checks": ["file_ok", "resolution_ok", "duration_ok", "luma_ok"]
+    },
+    {
+      "shot_id": "sc01_sh02",
+      "passed": false,
+      "score": 4,
+      "source": "deterministic",
+      "reason": "frozen_motion",
+      "details": "92% of clip frames are static on a depth_video shot.",
+      "suggested_fix": "Strengthen motion_prompt action verbs and add camera end_eye_m displacement.",
+      "checks": ["file_ok", "resolution_ok", "frozen_motion"]
+    }
+  ],
+  "created_at": "2026-12-17T00:00:00Z"
+}

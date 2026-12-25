@@ -1,0 +1,172 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/brokeshyt-free/StudioHub/schemas/shotlist.v1.json",
+  "title": "Shakespeare Shotlist v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "project_id", "title", "fps", "resolution", "shots"],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "project_id": { "type": "string", "minLength": 1, "pattern": "^[a-z0-9][a-z0-9_-]*$" },
+    "title": { "type": "string", "minLength": 1 },
+    "style_preset": { "type": "string" },
+    "fps": { "type": "integer", "enum": [16, 24, 30] },
+    "resolution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["width", "height"],
+      "properties": {
+        "width": { "type": "integer", "minimum": 256, "maximum": 1280, "multipleOf": 16 },
+        "height": { "type": "integer", "minimum": 256, "maximum": 1280, "multipleOf": 16 }
+      }
+    },
+    "created_at": { "type": "string", "format": "date-time" },
+    "shots": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/shot" }
+    }
+  },
+  "$defs": {
+    "vec3": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": { "type": "number" }
+    },
+    "shot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "shot_id",
+        "beat_id",
+        "narration",
+        "duration_sec",
+        "frame_count",
+        "motion_mode",
+        "blockout",
+        "controlnet",
+        "motion_prompt"
+      ],
+      "properties": {
+        "shot_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]*$" },
+        "beat_id": { "type": "string", "minLength": 1 },
+        "narration": { "type": "string" },
+        "duration_sec": { "type": "number", "exclusiveMinimum": 0, "maximum": 15 },
+        "frame_count": {
+          "type": "integer",
+          "enum": [49, 73, 97, 121],
+          "description": "Snapped to 8n+1 (also satisfies Wan 4n+1)."
+        },
+        "motion_mode": {
+          "type": "string",
+          "enum": ["still_parallax", "keyframe_i2v", "depth_video"]
+        },
+        "blockout": { "$ref": "#/$defs/blockout" },
+        "controlnet": { "$ref": "#/$defs/controlnet" },
+        "motion_prompt": {
+          "type": "string",
+          "description": "Action and camera movement instructions for the video model."
+        },
+        "video_engine_override": {
+          "type": "string",
+          "enum": ["ltx2.3", "ltx2.5", "wan2.2-5b", "wan2.2-a14b", "hunyuan1.5"]
+        }
+      }
+    },
+    "blockout": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["unit", "camera", "render_passes"],
+      "anyOf": [
+        { "required": ["sculta_code"] },
+        { "required": ["assets"] }
+      ],
+      "properties": {
+        "unit": { "type": "string", "const": "m" },
+        "sculta_code": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Sculta-Pipe Z-up script producing watertight parts in meters."
+        },
+        "assets": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "path", "dimensions_m", "position_m", "rotation_deg"],
+            "properties": {
+              "id": { "type": "string", "minLength": 1 },
+              "path": { "type": "string", "minLength": 1 },
+              "dimensions_m": { "$ref": "#/$defs/vec3" },
+              "position_m": { "$ref": "#/$defs/vec3" },
+              "rotation_deg": { "$ref": "#/$defs/vec3" },
+              "end_position_m": { "$ref": "#/$defs/vec3" },
+              "end_rotation_deg": { "$ref": "#/$defs/vec3" }
+            }
+          }
+        },
+        "camera": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["lens_mm", "eye_m", "target_m"],
+          "properties": {
+            "lens_mm": { "type": "number", "minimum": 12, "maximum": 300 },
+            "eye_m": { "$ref": "#/$defs/vec3" },
+            "target_m": { "$ref": "#/$defs/vec3" },
+            "up": { "$ref": "#/$defs/vec3" },
+            "roll_deg": { "type": "number", "minimum": -180, "maximum": 180 },
+            "end_eye_m": { "$ref": "#/$defs/vec3" },
+            "end_target_m": { "$ref": "#/$defs/vec3" },
+            "framing": { "type": "string" }
+          }
+        },
+        "key_light": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["azimuth_deg", "elevation_deg"],
+          "properties": {
+            "azimuth_deg": { "type": "number", "minimum": 0, "maximum": 360 },
+            "elevation_deg": { "type": "number", "minimum": -90, "maximum": 90 }
+          }
+        },
+        "render_passes": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "enum": ["depth", "lineart", "normal", "mask"] }
+        }
+      }
+    },
+    "controlnet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["surface_prompt", "negative_prompt", "weights"],
+      "properties": {
+        "style_preset": { "type": "string" },
+        "surface_prompt": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Materials, weathering, lighting mood, palette only. Avoid camera-angle overrides."
+        },
+        "negative_prompt": { "type": "string" },
+        "per_object_materials": {
+          "type": "object",
+          "additionalProperties": { "type": "string" }
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["depth", "lineart", "denoise"],
+          "properties": {
+            "depth": { "type": "number", "minimum": 0, "maximum": 2 },
+            "lineart": { "type": "number", "minimum": 0, "maximum": 2 },
+            "denoise": { "type": "number", "minimum": 0, "maximum": 1 }
+          }
+        },
+        "seed": { "type": "integer", "minimum": 0 },
+        "reference_shot": { "type": "string" }
+      }
+    }
+  }
+}

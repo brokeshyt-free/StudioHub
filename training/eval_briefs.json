@@ -1,0 +1,22 @@
+[
+  { "project_id": "eval_01_ramp", "title": "Runaway Truck Ramps", "topic": "How a 12-degree bed of loose pea gravel stops an 80,000-pound truck without brakes.", "duration_sec": 10 },
+  { "project_id": "eval_02_differential", "title": "Open Differential", "topic": "Why an outer car wheel spins faster than an inner wheel in a sharp turn using bevel gears.", "duration_sec": 10 },
+  { "project_id": "eval_03_siphon", "title": "Self-Starting Siphon", "topic": "How gravity and atmospheric pressure drain water up and over a tank wall once the tube fills.", "duration_sec": 10 },
+  { "project_id": "eval_04_arch_bridge", "title": "Stone Arch Keystone", "topic": "How a tapered center stone converts downward deck weight into outward compression along the abutments.", "duration_sec": 10 },
+  { "project_id": "eval_05_escapement", "title": "Anchor Escapement", "topic": "How a rocking pallet fork locks and releases a toothed escape wheel one tick per second.", "duration_sec": 10 },
+  { "project_id": "eval_06_pin_tumbler", "title": "Pin Tumbler Lock", "topic": "How stacked key pins and driver pins align at the shear line so the brass plug can turn.", "duration_sec": 10 },
+  { "project_id": "eval_07_cantilever", "title": "Cantilever Balcony", "topic": "Where tension and compression sit inside a concrete slab anchored at only one concrete wall.", "duration_sec": 10 },
+  { "project_id": "eval_08_air_brake", "title": "Railroad Air Brake", "topic": "Why dropping pipe pressure forces heavy cast-iron shoes onto steel train wheels automatically.", "duration_sec": 10 },
+  { "project_id": "eval_09_dam_spillway", "title": "Stepped Dam Spillway", "topic": "How concrete stair steps smash rushing floodwater into foam before it reaches the riverbed.", "duration_sec": 10 },
+  { "project_id": "eval_10_crane_counterweight", "title": "Tower Crane Balance", "topic": "Why stacked concrete slabs sit on the short rear jib directly opposite the steel hook.", "duration_sec": 10 },
+  { "project_id": "eval_11_check_valve", "title": "Ball Check Valve", "topic": "How forward fluid pressure lifts a steel sphere off its tapered seat while reverse flow slams it shut.", "duration_sec": 10 },
+  { "project_id": "eval_12_canal_lock", "title": "Canal Lock Gate", "topic": "Why angled miter gates seal tighter as deeper water pushes against their downstream face.", "duration_sec": 10 },
+  { "project_id": "eval_13_heat_sink", "title": "Extruded Heat Sink", "topic": "How thin vertical aluminum fins multiply surface area so rising warm air pulls heat off a chip.", "duration_sec": 10 },
+  { "project_id": "eval_14_p_trap", "title": "Sink P-Trap", "topic": "How a U-shaped bend beneath a drain holds a permanent plug of water that blocks sewer gas.", "duration_sec": 10 },
+  { "project_id": "eval_15_ratchet", "title": "Ratchet Wrench", "topic": "How a spring-loaded pawl slips over sloped teeth on the backstroke and jams tight on the pull.", "duration_sec": 10 },
+  { "project_id": "eval_16_truss", "title": "Warren Truss", "topic": "Why equilateral steel triangles resist bending without a solid center web of heavy plate.", "duration_sec": 10 },
+  { "project_id": "eval_17_expansion_joint", "title": "Bridge Expansion Joint", "topic": "How interlocking steel finger plates slide open in winter and close tight on hot asphalt afternoons.", "duration_sec": 10 },
+  { "project_id": "eval_18_plumb_bob", "title": "Tuned Mass Damper", "topic": "How a 660-ton suspended steel sphere swings opposite to wind gusts inside a tall skyscraper.", "duration_sec": 10 },
+  { "project_id": "eval_19_disc_brake", "title": "Vented Brake Rotor", "topic": "How radial vanes between two cast-iron faces pump cool air outward under hard braking.", "duration_sec": 10 },
+  { "project_id": "eval_20_screw_jack", "title": "Lead Screw Jack", "topic": "How turning a shallow steel helix trades many light revolutions for a single heavy vertical lift.", "duration_sec": 10 }
+]

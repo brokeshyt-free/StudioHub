@@ -1,0 +1,24 @@
+name: Brokesh viewer download
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  package:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: bash scripts/package-viewer.sh
+      - name: Verify extracted signatures and prepare draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          ditto -xk dist/Brokesh-Mac-arm64.zip "$RUNNER_TEMP/Viewer Test"
+          for app in "$RUNNER_TEMP/Viewer Test/Brokesh/"*.app; do
+            codesign --verify --strict --deep "$app"
+          done
+          gh release create "$GITHUB_REF_NAME" --draft --verify-tag --title "Brokesh Studio Hub $GITHUB_REF_NAME" --notes-file START-HERE.txt dist/Brokesh-Mac-arm64.{zip,sha256}

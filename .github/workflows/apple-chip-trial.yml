@@ -1,0 +1,68 @@
+name: Apple-chip trial
+
+# A trial on GitHub's Apple-chip machine: does "Install Runtime" install the three exact
+# library sets on an Apple chip, and do the real helpers start there? The machine is small
+# (about 7 GB of memory, a virtual graphics chip), so this may fail for reasons that say
+# nothing about a real Mac.
+#
+# It is its own workflow so that its result never changes the result of the CI build. That
+# includes the case where GitHub has no Apple-chip machine free and cancels the job.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  apple-chip-runtime-trial:
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Machine
+        run: |
+          uname -m
+          sw_vers
+          sysctl -n machdep.cpu.brand_string hw.memsize
+
+      - name: Install Runtime as the app does (exact library sets for the writer, pictures and video)
+        run: bash scripts/install-runtime.sh --with-mflux --with-video
+
+      - name: The installed sets are the tested sets
+        if: ${{ !cancelled() }}
+        run: |
+          set -euo pipefail
+          VENVS="$HOME/Library/Application Support/StudioPipeline/venvs"
+          for name in bench mflux video; do
+            echo "$name: $(cat "$VENVS/$name/installed.status.txt")"
+            grep -q "^matches $name.lock.txt" "$VENVS/$name/installed.status.txt"
+          done
+
+      - name: Helper self-tests on the Apple chip (real xgrammar, real ltx-2-mlx, mflux versions)
+        if: ${{ !cancelled() }}
+        env:
+          STUDIO_REQUIRE_XGRAMMAR_CHECK: "1"
+          STUDIO_REQUIRE_VIDEO_PROGRAM_CHECK: "1"
+        run: |
+          set -euo pipefail
+          VENVS="$HOME/Library/Application Support/StudioPipeline/venvs"
+          "$VENVS/bench/bin/python" scripts/mlx_generate.py --self-test
+          "$VENVS/video/bin/python" scripts/ltx_video.py --self-test
+          "$VENVS/video/bin/python" scripts/ltx_video.py --versions
+          "$VENVS/mflux/bin/python" scripts/mflux_texture.py --versions
+
+      - name: MLX and the picture and video tools load on the Apple chip (no model)
+        if: ${{ !cancelled() }}
+        run: |
+          VENVS="$HOME/Library/Application Support/StudioPipeline/venvs"
+          status=0
+          "$VENVS/mflux/bin/python" scripts/mflux_texture.py --import-check || status=1
+          "$VENVS/video/bin/python" scripts/ltx_video.py --import-check || status=1
+          exit $status
+
+      - name: Writer helper with a small real model on the graphics chip
+        if: ${{ !cancelled() }}
+        run: |
+          VENVS="$HOME/Library/Application Support/StudioPipeline/venvs"
+          "$VENVS/bench/bin/python" scripts/real_model_check.py --lock scripts/requirements/bench.lock.txt

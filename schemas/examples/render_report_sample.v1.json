@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "project_id": "runaway_ramp_demo",
+  "status": "complete",
+  "completed_at": "2026-12-15T18:10:00Z",
+  "final_video_path": "renders/final.mp4",
+  "peak_ram_gb": 21.4,
+  "total_wall_sec": 312.5,
+  "shots": [
+    {
+      "shot_id": "sc01_sh01",
+      "status": "ok",
+      "engine_used": "ltx2.3",
+      "peak_ram_gb": 21.4,
+      "wall_sec": 148.2,
+      "outputs": {
+        "mesh": "renders/sc01_sh01/scene.glb",
+        "depth": "renders/sc01_sh01/depth.png",
+        "lineart": "renders/sc01_sh01/lineart.png",
+        "keyframe": "renders/sc01_sh01/keyframe_0001.png",
+        "clip": "renders/sc01_sh01/clip.mp4"
+      }
+    }
+  ]
+}
